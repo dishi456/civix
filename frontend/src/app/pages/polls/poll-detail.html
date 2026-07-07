@@ -1,0 +1,67 @@
+<a class="back" routerLink="/polls"><app-icon name="back" [size]="17"></app-icon> Back to polls</a>
+
+@if (loading()) {
+  <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+} @else if (poll(); as p) {
+  <div class="poll-detail card card-pad">
+    <div class="pd-top">
+      <span class="badge" [class.badge-active]="p.status === 'active'" [class.badge-closed]="p.status === 'closed'">
+        {{ p.status === 'active' ? 'Active' : 'Closed' }}
+      </span>
+      <span class="muted small">{{ p.totalVotes }} total votes</span>
+    </div>
+
+    <h1 class="pd-q">{{ p.title }}</h1>
+    @if (p.description) { <p class="pd-desc">{{ p.description }}</p> }
+
+    <div class="pd-meta">
+      <span><app-icon name="location" [size]="14"></app-icon> {{ p.targetLocation }}</span>
+      <span><app-icon name="users" [size]="14"></app-icon> by {{ p.creatorName }}</span>
+      @if (p.closesAt) { <span><app-icon name="clock" [size]="14"></app-icon> Closes {{ p.closesAt | date:'mediumDate' }}</span> }
+    </div>
+
+    <hr class="divider" />
+
+    @if (showResults()) {
+      <h2 class="sec-title">Live Results</h2>
+      <div class="results">
+        @for (opt of p.options; track $index) {
+          <div class="res" [class.res-picked]="opt.text === selectedOption()">
+            <div class="res-row">
+              <span class="res-label">
+                {{ opt.text }}
+                @if (opt.text === selectedOption()) { <span class="you">Your vote</span> }
+              </span>
+              <span class="res-pct">{{ pct(opt.votes) }}%</span>
+            </div>
+            <div class="res-bar"><div class="res-fill" [style.width.%]="pct(opt.votes)"></div></div>
+            <div class="res-votes muted small">{{ opt.votes }} {{ opt.votes === 1 ? 'vote' : 'votes' }}</div>
+          </div>
+        }
+      </div>
+      @if (hasVoted()) {
+        <p class="voted-note"><app-icon name="check" [size]="15"></app-icon> You've voted in this poll.</p>
+      }
+    } @else {
+      <h2 class="sec-title">Cast your vote</h2>
+      <div class="choices">
+        @for (opt of p.options; track $index) {
+          <label class="choice" [class.sel]="chosen() === opt.text">
+            <input type="radio" name="opt" [value]="opt.text" (change)="chosen.set(opt.text)" />
+            <span class="radio"></span>
+            {{ opt.text }}
+          </label>
+        }
+      </div>
+      <button class="btn btn-primary" (click)="vote()" [disabled]="working() || !chosen()">
+        {{ working() ? 'Submitting…' : 'Submit Vote' }}
+      </button>
+    }
+
+    @if (isOwner()) {
+      <div class="owner-actions">
+        <button class="btn btn-danger btn-sm" (click)="remove()">Delete Poll</button>
+      </div>
+    }
+  </div>
+}

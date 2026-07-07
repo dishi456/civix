@@ -1,0 +1,34 @@
+<div class="page-head">
+  <h1 class="page-title">Settings</h1>
+  <p class="page-sub">Manage your account and profile information.</p>
+</div>
+
+@if (user(); as u) {
+  <div class="card card-pad profile-card">
+    <div class="pc-head">
+      <span class="pc-avatar">{{ initials }}</span>
+      <div>
+        <div class="pc-name">{{ u.name }}</div>
+        <span class="pc-role" [class.ok]="u.verified">
+          {{ u.role === 'official' ? (u.verified ? 'Verified Official' : 'Unverified Official') : 'Citizen' }}
+        </span>
+      </div>
+    </div>
+
+    <div class="rows">
+      <div class="row"><span class="k">Email</span><span class="v">{{ u.email }}</span></div>
+      <div class="row"><span class="k">Location</span><span class="v">{{ u.location }}</span></div>
+      <div class="row"><span class="k">Role</span><span class="v">{{ u.role }}</span></div>
+      @if (u.officialId) {
+        <div class="row"><span class="k">Official ID</span><span class="v">{{ u.officialId }}</span></div>
+      }
+      <div class="row"><span class="k">Verification</span>
+        <span class="v">{{ u.verified ? 'Verified' : 'Not verified' }}</span>
+      </div>
+    </div>
+
+    <button class="btn btn-danger" (click)="logout()">
+      <app-icon name="signout" [size]="16"></app-icon> Sign Out
+    </button>
+  </div>
+}

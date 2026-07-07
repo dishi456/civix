@@ -1,0 +1,75 @@
+<div class="form-page card">
+  <div class="form-head">
+    <app-icon name="poll" [size]="26"></app-icon>
+    <div>
+      <h1>Create a New Poll</h1>
+      <p class="muted">Create a poll to gather community feedback on local issues.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <form (ngSubmit)="submit()">
+    <div class="field">
+      <label class="label">Poll Question</label>
+      <input class="input" name="title" placeholder="What do you want to ask the community?" [(ngModel)]="title" />
+      <div class="hint">Keep your question clear and specific.</div>
+    </div>
+
+    <div class="field">
+      <label class="label">Description</label>
+      <textarea class="textarea" name="description" placeholder="Provide more context about the poll…"
+        [(ngModel)]="description" rows="3"></textarea>
+      <div class="hint">Give community members enough information to make an informed choice.</div>
+    </div>
+
+    <div class="field">
+      <label class="label">Poll Options</label>
+      <div class="options">
+        @for (opt of options(); track $index) {
+          <div class="opt-input">
+            <span class="opt-index">{{ $index + 1 }}</span>
+            <input class="input" [ngModel]="options()[$index]" [name]="'opt' + $index"
+              (ngModelChange)="updateOption($index, $event)" placeholder="Option {{ $index + 1 }}" />
+            @if (options().length > 2) {
+              <button type="button" class="opt-remove" (click)="removeOption($index)" title="Remove">✕</button>
+            }
+          </div>
+        }
+      </div>
+      <button type="button" class="btn btn-outline btn-sm add-opt" (click)="addOption()">
+        <app-icon name="plus" [size]="15"></app-icon> Add Option
+      </button>
+      <div class="hint">Add at least 2 options, up to a maximum of 10.</div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label class="label">Target Location</label>
+        <input class="input" name="location" placeholder="San Diego, CA" [(ngModel)]="targetLocation" />
+        <div class="hint">The area this poll is relevant to.</div>
+      </div>
+      <div class="field">
+        <label class="label">Closes On</label>
+        <input class="input" type="date" name="closesAt" [(ngModel)]="closesAt" />
+        <div class="hint">Choose when this poll will close (optional).</div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <app-icon name="help" [size]="18"></app-icon>
+      <div>
+        <strong>Important Information</strong>
+        <p>Polls should be designed to gather genuine community feedback on issues that affect your area.
+          Polls that are misleading or designed to push a specific agenda may be removed.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-outline" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Creating…' : 'Create Poll' }}
+      </button>
+    </div>
+  </form>
+</div>

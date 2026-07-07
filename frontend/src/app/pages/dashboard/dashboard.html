@@ -1,0 +1,68 @@
+<section class="welcome card">
+  <div>
+    <h1 class="welcome-title">Welcome back, {{ user()?.name?.split(' ')?.[0] }}!</h1>
+    <p class="muted">See what's happening in your community and make your voice heard.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/petitions/new">
+    <app-icon name="plus" [size]="18"></app-icon> Create Petition
+  </a>
+</section>
+
+<div class="stats">
+  <div class="stat card">
+    <div class="stat-head">
+      <span>My Petitions</span>
+      <app-icon name="edit" [size]="20"></app-icon>
+    </div>
+    <div class="stat-num">{{ activity()?.petitionsCreated ?? 0 }}</div>
+    <div class="stat-foot">petitions created</div>
+  </div>
+  <div class="stat card">
+    <div class="stat-head">
+      <span>Successful Petitions</span>
+      <app-icon name="sign" [size]="20"></app-icon>
+    </div>
+    <div class="stat-num">{{ successfulCount() }}</div>
+    <div class="stat-foot">reached their goal</div>
+  </div>
+  <div class="stat card">
+    <div class="stat-head">
+      <span>Polls Created</span>
+      <app-icon name="poll" [size]="20"></app-icon>
+    </div>
+    <div class="stat-num">{{ activity()?.pollsCreated ?? 0 }}</div>
+    <div class="stat-foot">polls created</div>
+  </div>
+</div>
+
+<section class="near">
+  <div class="near-head">
+    <h2>Active Petitions Near You</h2>
+    <span class="loc-chip">
+      <app-icon name="location" [size]="15"></app-icon> {{ user()?.location }}
+    </span>
+  </div>
+
+  <div class="chips">
+    <button class="chip" [class.chip-active]="activeCategory() === 'All Categories'"
+      (click)="setCategory('All Categories')">All Categories</button>
+    @for (c of categories; track c) {
+      <button class="chip" [class.chip-active]="activeCategory() === c" (click)="setCategory(c)">{{ c }}</button>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+  } @else if (filtered().length === 0) {
+    <div class="card empty-state">
+      <p>No petitions found with the current filters.</p>
+      <button class="btn btn-outline" (click)="clearFilters()">Clear Filters</button>
+    </div>
+  } @else {
+    <div class="grid">
+      @for (p of filtered(); track p.id) {
+        <app-petition-card [petition]="p"></app-petition-card>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,49 @@
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Petitions</h1>
+    <p class="page-sub">Browse, sign, and track petitions in your community.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/petitions/new">
+    <app-icon name="plus" [size]="18"></app-icon> Create Petition
+  </a>
+</div>
+
+<div class="card toolbar">
+  <div class="tabs-line">
+    <button [class.active]="tab() === 'all'" (click)="setTab('all')">All Petitions</button>
+    <button [class.active]="tab() === 'mine'" (click)="setTab('mine')">My Petitions</button>
+    <button [class.active]="tab() === 'signed'" (click)="setTab('signed')">Signed by Me</button>
+  </div>
+
+  <div class="filters">
+    <div class="filter">
+      <app-icon name="location" [size]="15"></app-icon>
+      <input class="mini" placeholder="All Locations" [(ngModel)]="filterLocation" />
+    </div>
+    <select class="mini-select" [(ngModel)]="filterCategory">
+      <option value="">All Categories</option>
+      @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+    </select>
+    <select class="mini-select" [(ngModel)]="filterStatus">
+      <option value="">Status: All</option>
+      <option value="active">Active</option>
+      <option value="under_review">Under Review</option>
+      <option value="closed">Closed</option>
+    </select>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+} @else if (filtered().length === 0) {
+  <div class="card empty-state">
+    <p>No petitions found with the current filters.</p>
+    <button class="btn btn-outline" (click)="clearFilters()">Clear Filters</button>
+  </div>
+} @else {
+  <div class="grid">
+    @for (p of filtered(); track p.id) {
+      <app-petition-card [petition]="p"></app-petition-card>
+    }
+  </div>
+}

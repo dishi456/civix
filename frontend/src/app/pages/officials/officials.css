@@ -1,0 +1,25 @@
+:host { display: block; }
+.page-head { margin-bottom: 20px; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+}
+.off-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.off-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--primary-soft); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 16px; flex: none;
+}
+.off-name { font-weight: 700; color: var(--ink); }
+.off-role {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 12px; color: var(--amber); margin-top: 3px;
+}
+.off-role.ok { color: var(--green); }
+.off-line {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 13.5px; margin-top: 8px;
+  word-break: break-all;
+}

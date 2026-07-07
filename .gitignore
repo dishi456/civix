@@ -1,0 +1,34 @@
+# ---- Node / Angular ----
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/.nx/
+npm-debug.log*
+yarn-error.log*
+
+# ---- Java / Spring Boot / Maven ----
+backend/target/
+!backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+
+# ---- Logs & runtime ----
+*.log
+frontend-run.log
+backend-run.log
+package.log
+
+# ---- Reference artifacts (extracted from spec PDF) ----
+mockups/
+spec.txt
+
+# ---- IDE / OS ----
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ---- Env ----
+.env
+*.local

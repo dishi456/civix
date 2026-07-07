@@ -1,0 +1,64 @@
+<div class="form-page card">
+  <div class="form-head">
+    <app-icon name="petition" [size]="26"></app-icon>
+    <div>
+      <h1>{{ editId() ? 'Edit Petition' : 'Create a New Petition' }}</h1>
+      <p class="muted">Complete the form below to {{ editId() ? 'update your' : 'create a' }} petition in your community.</p>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <form (ngSubmit)="submit()">
+    <div class="field">
+      <label class="label">Petition Title</label>
+      <input class="input" name="title" placeholder="Give your petition a clear, specific title" [(ngModel)]="title" />
+      <div class="hint">Choose a title that clearly states what change you want to see.</div>
+    </div>
+
+    <div class="two-col">
+      <div class="field">
+        <label class="label">Category</label>
+        <select class="select" name="category" [(ngModel)]="category">
+          <option value="">Select a category</option>
+          @for (c of categories; track c) { <option [value]="c">{{ c }}</option> }
+        </select>
+      </div>
+      <div class="field">
+        <label class="label">Location</label>
+        <input class="input" name="location" placeholder="San Diego, CA" [(ngModel)]="location" />
+        <div class="hint">The area this petition concerns (e.g., Portland, OR).</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Signature Goal</label>
+      <input class="input" type="number" name="goal" min="1" [(ngModel)]="signatureGoal" />
+      <div class="hint">How many signatures are you aiming to collect?</div>
+    </div>
+
+    <div class="field">
+      <label class="label">Description</label>
+      <textarea class="textarea" name="description" placeholder="Describe the issue and the change you'd like to see…"
+        [(ngModel)]="description" rows="6"></textarea>
+      <div class="hint">Clearly explain the issue, why it matters, and what specific action you're requesting.</div>
+    </div>
+
+    <div class="notice">
+      <app-icon name="help" [size]="18"></app-icon>
+      <div>
+        <strong>Important Information</strong>
+        <p>By submitting this petition, you acknowledge that the content is factual to the best of your knowledge
+          and does not contain misleading information. Civix reserves the right to remove petitions that violate
+          our community guidelines.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn btn-outline" (click)="cancel()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : (editId() ? 'Save Changes' : 'Create Petition') }}
+      </button>
+    </div>
+  </form>
+</div>

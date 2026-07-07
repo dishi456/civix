@@ -1,0 +1,140 @@
+<div class="auth-wrap">
+  <!-- left branding panel -->
+  <section class="hero">
+    <!-- animated aurora backdrop -->
+    <div class="aurora" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+    <div class="grid-lines" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <div class="hero-brand">
+        <span class="brand-mark"><app-icon name="bank" [size]="20"></app-icon></span>
+        <span class="brand-word">Civix</span>
+        <span class="hero-beta">Beta</span>
+      </div>
+
+      <h1 class="hero-title">Your city.<br><span class="grad">Your voice.</span></h1>
+      <p class="hero-lead">
+        Create petitions, rally your community, vote on the issues that matter,
+        and hold local officials accountable — all in one place.
+      </p>
+
+      <div class="hero-stats">
+        <div class="hstat"><b>12.4k</b><span>voices this month</span></div>
+        <div class="divider"></div>
+        <div class="hstat"><b>860</b><span>active petitions</span></div>
+        <div class="divider"></div>
+        <div class="hstat"><b>93%</b><span>officials responded</span></div>
+      </div>
+    </div>
+
+    <!-- floating glassmorphic product cards -->
+    <div class="showcase" aria-hidden="true">
+      <article class="glass g-petition float-a">
+        <div class="g-row">
+          <span class="chip">Environment</span>
+          <span class="trend"><i class="pulse"></i>Trending</span>
+        </div>
+        <h3>Add protected bike lanes on 5th Avenue</h3>
+        <div class="prog"><span class="prog-fill"></span></div>
+        <div class="g-foot">
+          <div class="avatars"><i></i><i></i><i></i><i></i><span>+368</span></div>
+          <b>372 / 500</b>
+        </div>
+      </article>
+
+      <article class="glass g-poll float-b">
+        <div class="g-row"><span class="live"><i class="pulse"></i>LIVE POLL</span></div>
+        <h4>Extend weekend transit hours?</h4>
+        <div class="pbar"><span class="pfill pf1"></span><small>Yes, until midnight · 62%</small></div>
+        <div class="pbar"><span class="pfill pf2"></span><small>Until 10pm · 27%</small></div>
+        <div class="pbar"><span class="pfill pf3"></span><small>Keep current · 11%</small></div>
+      </article>
+
+      <div class="glass g-pill float-c">
+        <span class="tick"><app-icon name="check" [size]="14"></app-icon></span>
+        <div class="pill-txt">
+          <b>Official responded</b>
+          <span>Dept. of Public Works · 2h ago</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- right form panel -->
+  <section class="form-panel">
+    <div class="auth-card">
+      <div class="mobile-brand">
+        <span class="brand-mark"><app-icon name="bank" [size]="18"></app-icon></span>
+        <span>Civix</span>
+      </div>
+      <h2>{{ mode() === 'login' ? 'Welcome back' : 'Create your account' }}</h2>
+      <p class="auth-sub">Make your voice heard in local governance.</p>
+
+      <div class="tabs">
+        <button [class.tab-active]="mode() === 'login'" (click)="setMode('login')">Login</button>
+        <button [class.tab-active]="mode() === 'register'" (click)="setMode('register')">Register</button>
+      </div>
+
+      @if (mode() === 'login') {
+        <form (ngSubmit)="login()">
+          <div class="field">
+            <label class="label">Email</label>
+            <input class="input" type="email" name="email" placeholder="your@email.com" [(ngModel)]="email" />
+          </div>
+          <div class="field">
+            <label class="label">Password</label>
+            <input class="input" type="password" name="password" placeholder="••••••••" [(ngModel)]="password" />
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Signing in…' : 'Sign In' }}
+          </button>
+        </form>
+        <p class="switch">Don't have an account? <a (click)="setMode('register')">Register now</a></p>
+        <div class="demo-hint">
+          Demo: <b>citizen&#64;civix.app</b> / <b>official&#64;civix.app</b> — password <b>password123</b>
+        </div>
+      } @else {
+        <form (ngSubmit)="register()">
+          <div class="field">
+            <label class="label">I am registering as</label>
+            <div class="role-toggle">
+              <button type="button" [class.sel]="rRole === 'citizen'" (click)="rRole = 'citizen'">Citizen</button>
+              <button type="button" [class.sel]="rRole === 'official'" (click)="rRole = 'official'">Official</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="label">Full Name</label>
+            <input class="input" name="rname" placeholder="Jane Doe" [(ngModel)]="rName" />
+          </div>
+          <div class="field">
+            <label class="label">Email</label>
+            <input class="input" type="email" name="remail" placeholder="your@email.com" [(ngModel)]="rEmail" />
+          </div>
+          <div class="field">
+            <label class="label">Password</label>
+            <input class="input" type="password" name="rpassword" placeholder="At least 6 characters" [(ngModel)]="rPassword" />
+          </div>
+          <div class="field">
+            <label class="label">Location</label>
+            <input class="input" name="rlocation" placeholder="San Diego, CA" [(ngModel)]="rLocation" />
+          </div>
+          @if (rRole === 'official') {
+            <div class="field">
+              <label class="label">Official / Government ID <span class="muted">(optional)</span></label>
+              <input class="input" name="rofficialid" placeholder="e.g. SD-2041020002" [(ngModel)]="rOfficialId" />
+              <div class="hint">Provide an ID to be verified. Officials without ID are marked unverified.</div>
+            </div>
+          }
+          <button class="btn btn-primary btn-block" type="submit" [disabled]="loading()">
+            {{ loading() ? 'Creating account…' : 'Create Account' }}
+          </button>
+        </form>
+        <p class="switch">Already have an account? <a (click)="setMode('login')">Login</a></p>
+      }
+    </div>
+  </section>
+</div>

@@ -1,0 +1,34 @@
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Officials</h1>
+    <p class="page-sub">Local officials registered on Civix who respond to community petitions.</p>
+  </div>
+</div>
+
+@if (loading()) {
+  <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+} @else if (officials().length === 0) {
+  <div class="card empty-state">No officials have registered yet.</div>
+} @else {
+  <div class="grid">
+    @for (o of officials(); track o.id) {
+      <div class="off-card card card-pad">
+        <div class="off-head">
+          <span class="off-avatar">{{ initials(o.name) }}</span>
+          <div>
+            <div class="off-name">{{ o.name }}</div>
+            <span class="off-role" [class.ok]="o.verified">
+              <app-icon [name]="o.verified ? 'check' : 'help'" [size]="13"></app-icon>
+              {{ o.verified ? 'Verified Official' : 'Unverified Official' }}
+            </span>
+          </div>
+        </div>
+        <div class="off-line"><app-icon name="location" [size]="15"></app-icon> {{ o.location }}</div>
+        @if (o.officialId) {
+          <div class="off-line"><app-icon name="officials" [size]="15"></app-icon> ID: {{ o.officialId }}</div>
+        }
+        <div class="off-line"><app-icon name="petition" [size]="15"></app-icon> {{ o.email }}</div>
+      </div>
+    }
+  </div>
+}

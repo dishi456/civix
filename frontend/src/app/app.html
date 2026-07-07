@@ -1,0 +1,9 @@
+<router-outlet></router-outlet>
+
+<div class="toast-host">
+  @for (toast of toastService.toasts(); track toast.id) {
+    <div class="toast toast-{{ toast.type }}" (click)="toastService.dismiss(toast.id)">
+      {{ toast.message }}
+    </div>
+  }
+</div>

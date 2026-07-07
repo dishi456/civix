@@ -1,0 +1,43 @@
+:host { display: block; }
+.page-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 22px;
+}
+.small { font-size: 12.5px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.stat { padding: 20px 22px; }
+.stat-head {
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--muted); font-size: 14px; font-weight: 500;
+}
+.stat-head app-icon { color: var(--primary); }
+.stat-num { font-size: 34px; font-weight: 700; color: var(--ink); margin: 8px 0 2px; }
+.stat-foot { font-size: 13px; color: var(--muted-light); }
+
+.tabs2 { display: inline-flex; gap: 4px; background: #f1f5f9; padding: 4px; border-radius: 9px; margin: 28px 0 20px; }
+.tabs2 button {
+  padding: 8px 16px; border: none; background: none; border-radius: 6px;
+  font: inherit; font-size: 13.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+}
+.tabs2 button.active { background: #fff; color: var(--ink); box-shadow: var(--shadow-sm); }
+
+.chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.chart-title { font-size: 18px; }
+.card-pad app-donut-chart { display: block; margin-top: 18px; }
+
+.cat-card { margin-top: 18px; }
+.bars { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
+.bar-row { display: flex; align-items: center; gap: 14px; }
+.bar-label { width: 130px; font-size: 13.5px; color: var(--text); flex: none; }
+.bar-track { flex: 1; height: 12px; background: #eef2f7; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary-light), var(--primary)); border-radius: 999px; }
+.bar-val { width: 28px; text-align: right; font-weight: 700; color: var(--ink); font-size: 13.5px; }
+
+.act { text-align: center; padding: 26px 18px; }
+.act-num { font-size: 36px; font-weight: 800; color: var(--primary); }
+.act-label { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+@media (max-width: 760px) {
+  .stats, .chart-grid { grid-template-columns: 1fr; }
+}

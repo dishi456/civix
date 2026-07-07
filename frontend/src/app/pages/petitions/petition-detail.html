@@ -1,0 +1,107 @@
+<a class="back" routerLink="/petitions"><app-icon name="back" [size]="17"></app-icon> Back to petitions</a>
+
+@if (loading()) {
+  <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+} @else if (petition(); as p) {
+  <div class="detail-grid">
+    <div class="main">
+      <div class="card card-pad">
+        <div class="d-top">
+          <span class="badge badge-cat">{{ p.category }}</span>
+          <app-status-badge [status]="p.status"></app-status-badge>
+        </div>
+        <h1 class="d-title">{{ p.title }}</h1>
+        <div class="d-meta">
+          <span><app-icon name="location" [size]="14"></app-icon> {{ p.location }}</span>
+          <span><app-icon name="users" [size]="14"></app-icon> by {{ p.creatorName }}</span>
+          <span><app-icon name="clock" [size]="14"></app-icon> {{ p.createdAt | date:'mediumDate' }}</span>
+        </div>
+
+        <p class="d-desc">{{ p.description }}</p>
+
+        @if (isOwner()) {
+          <div class="owner-actions">
+            <a class="btn btn-outline btn-sm" [routerLink]="['/petitions', p.id, 'edit']">
+              <app-icon name="edit" [size]="15"></app-icon> Edit
+            </a>
+            <button class="btn btn-danger btn-sm" (click)="remove()">Delete</button>
+          </div>
+        }
+      </div>
+
+      <!-- official responses -->
+      <div class="card card-pad">
+        <h2 class="sec-title">Official Responses</h2>
+        @if (p.responses.length === 0) {
+          <p class="muted">No official responses yet.</p>
+        } @else {
+          <div class="responses">
+            @for (r of p.responses; track $index) {
+              <div class="response">
+                <div class="response-head">
+                  <span class="response-name"><app-icon name="check" [size]="15"></app-icon> {{ r.officialName }}</span>
+                  <span class="muted small">{{ r.timestamp | date:'medium' }}</span>
+                </div>
+                <p>{{ r.message }}</p>
+                @if (r.statusUpdate) {
+                  <span class="muted small">Status set to <app-status-badge [status]="r.statusUpdate"></app-status-badge></span>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        @if (isOfficial()) {
+          <div class="respond-box">
+            <h3>Respond as an official</h3>
+            <textarea class="textarea" placeholder="Write your response to this petition…"
+              [(ngModel)]="responseMessage" rows="3"></textarea>
+            <div class="respond-actions">
+              <select class="select respond-select" [(ngModel)]="responseStatus">
+                <option value="active">Keep Active</option>
+                <option value="under_review">Mark Under Review</option>
+                <option value="closed">Mark Closed</option>
+              </select>
+              <button class="btn btn-primary" (click)="submitResponse()" [disabled]="working()">Post Response</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <!-- sidebar -->
+    <aside class="side">
+      <div class="card card-pad sign-card">
+        <div class="sig-count">{{ p.signatureCount }}</div>
+        <div class="muted">of {{ p.signatureGoal }} signatures</div>
+        <div class="bar"><div class="bar-fill" [style.width.%]="progress()"></div></div>
+        <div class="progress-label">{{ progress() }}% of goal</div>
+
+        @if (p.status !== 'active') {
+          <button class="btn btn-outline btn-block" disabled>Petition {{ p.status === 'closed' ? 'Closed' : 'Under Review' }}</button>
+        } @else if (hasSigned()) {
+          <button class="btn btn-outline btn-block" disabled>
+            <app-icon name="check" [size]="16"></app-icon> You signed this
+          </button>
+        } @else {
+          <button class="btn btn-primary btn-block" (click)="sign()" [disabled]="working()">
+            <app-icon name="sign" [size]="16"></app-icon> Sign this petition
+          </button>
+        }
+      </div>
+
+      <div class="card card-pad">
+        <h3 class="sec-title">Recent Signatures</h3>
+        @if (signatures().length === 0) {
+          <p class="muted small">Be the first to sign.</p>
+        } @else {
+          <ul class="sig-list">
+            @for (s of signatures().slice(0, 8); track s.id) {
+              <li><span class="sig-avatar">{{ s.userName.charAt(0) }}</span> {{ s.userName }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </aside>
+  </div>
+}

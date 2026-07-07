@@ -1,0 +1,72 @@
+<header class="topbar">
+  <a class="brand" routerLink="/dashboard">
+    <app-icon name="bank" [size]="26"></app-icon>
+    <span class="brand-name">Civix</span>
+    <span class="beta">Beta</span>
+  </a>
+
+  <nav class="topnav">
+    <a routerLink="/dashboard" routerLinkActive="active">Home</a>
+    <a routerLink="/petitions" routerLinkActive="active">Petitions</a>
+    <a routerLink="/polls" routerLinkActive="active">Polls</a>
+    <a routerLink="/reports" routerLinkActive="active">Reports</a>
+  </nav>
+
+  <div class="topbar-right">
+    <button class="icon-btn" title="Notifications">
+      <app-icon name="bell" [size]="20"></app-icon>
+      <span class="dot"></span>
+    </button>
+    <button class="user-chip" (click)="toggleMenu()">
+      <span class="avatar">{{ initials }}</span>
+      <span class="uname">{{ user()?.name }}</span>
+      <span class="caret">▾</span>
+    </button>
+    @if (menuOpen) {
+      <div class="menu" (click)="toggleMenu()">
+        <a routerLink="/settings">Settings</a>
+        <button (click)="logout()">Sign out</button>
+      </div>
+    }
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="profile card">
+      <div class="profile-head">
+        <span class="avatar avatar-lg">{{ initials }}</span>
+        <div>
+          <div class="pname">{{ user()?.name }}</div>
+          <div class="prole">
+            <span class="unverified-dot" [class.verified]="user()?.verified"></span>
+            {{ roleLabel }}
+          </div>
+        </div>
+      </div>
+      <div class="ploc">
+        <app-icon name="location" [size]="15"></app-icon>
+        {{ user()?.location }}
+      </div>
+      <div class="pemail">{{ user()?.email }}</div>
+    </div>
+
+    <nav class="sidenav">
+      <a routerLink="/dashboard" routerLinkActive="active"><app-icon name="dashboard" [size]="19"></app-icon> Dashboard</a>
+      <a routerLink="/petitions" routerLinkActive="active"><app-icon name="petition" [size]="19"></app-icon> Petitions</a>
+      <a routerLink="/polls" routerLinkActive="active"><app-icon name="poll" [size]="19"></app-icon> Polls</a>
+      <a routerLink="/officials" routerLinkActive="active"><app-icon name="officials" [size]="19"></app-icon> Officials</a>
+      <a routerLink="/reports" routerLinkActive="active"><app-icon name="reports" [size]="19"></app-icon> Reports</a>
+      <a routerLink="/settings" routerLinkActive="active"><app-icon name="settings" [size]="19"></app-icon> Settings</a>
+    </nav>
+
+    <div class="sidenav-foot">
+      <button class="footlink" (click)="help()"><app-icon name="help" [size]="19"></app-icon> Help &amp; Support</button>
+      <button class="footlink" (click)="logout()"><app-icon name="signout" [size]="19"></app-icon> Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

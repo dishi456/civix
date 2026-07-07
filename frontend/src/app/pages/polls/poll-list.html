@@ -1,0 +1,61 @@
+<div class="page-head">
+  <div>
+    <h1 class="page-title">Polls</h1>
+    <p class="page-sub">Participate in community polls and make your voice heard.</p>
+  </div>
+  <a class="btn btn-primary" routerLink="/polls/new">
+    <app-icon name="plus" [size]="18"></app-icon> Create Poll
+  </a>
+</div>
+
+<div class="card toolbar">
+  <div class="tabs-line">
+    <button [class.active]="tab() === 'active'" (click)="setTab('active')">Active Polls</button>
+    <button [class.active]="tab() === 'voted'" (click)="setTab('voted')">Polls I Voted On</button>
+    <button [class.active]="tab() === 'mine'" (click)="setTab('mine')">My Polls</button>
+    <button [class.active]="tab() === 'closed'" (click)="setTab('closed')">Closed Polls</button>
+  </div>
+  <span class="loc-chip"><app-icon name="location" [size]="15"></app-icon> {{ user()?.location }}</span>
+</div>
+
+@if (loading()) {
+  <div class="empty-state"><div class="spinner" style="margin:0 auto"></div></div>
+} @else if (polls().length === 0) {
+  <div class="card cta-empty">
+    <h2>Have a question for your community?</h2>
+    <p class="muted">Create a poll to gather input and understand public sentiment on local issues.</p>
+    <a class="btn btn-primary" routerLink="/polls/new"><app-icon name="plus" [size]="18"></app-icon> Create Poll</a>
+  </div>
+} @else {
+  <div class="grid">
+    @for (poll of polls(); track poll.id) {
+      <a class="poll-card" [routerLink]="['/polls', poll.id]">
+        <div class="poll-top">
+          <span class="badge" [class.badge-active]="poll.status === 'active'" [class.badge-closed]="poll.status === 'closed'">
+            {{ poll.status === 'active' ? 'Active' : 'Closed' }}
+          </span>
+          <span class="muted small">{{ poll.totalVotes }} votes</span>
+        </div>
+        <h3 class="poll-q">{{ poll.title }}</h3>
+        @if (poll.description) { <p class="poll-desc">{{ poll.description }}</p> }
+
+        <div class="poll-options">
+          @for (opt of poll.options; track $index) {
+            <div class="opt">
+              <div class="opt-row">
+                <span>{{ opt.text }}</span>
+                <span class="muted">{{ pct(opt.votes, poll.totalVotes) }}%</span>
+              </div>
+              <div class="opt-bar"><div class="opt-fill" [style.width.%]="pct(opt.votes, poll.totalVotes)"></div></div>
+            </div>
+          }
+        </div>
+
+        <div class="poll-foot">
+          <span><app-icon name="location" [size]="13"></app-icon> {{ poll.targetLocation }}</span>
+          <span class="view">View & Vote →</span>
+        </div>
+      </a>
+    }
+  </div>
+}
